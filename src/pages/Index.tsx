@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Navbar from "@/components/Navbar";
-import { Scan } from "lucide-react";
 import heroImage from "@/assets/hero-bg-clean.jpg";
 import aiAnalysisImage from "@/assets/ai-analysis.jpg";
 import fashionStyleImage from "@/assets/fashion-style.jpg";
@@ -39,7 +38,6 @@ const Index = () => {
             <div className="flex gap-4 justify-center animate-fade-in" style={{ animationDelay: '0.2s' }}>
               <Link to="/auth">
                 <Button variant="hero" size="lg" className="text-lg">
-                  <Scan className="w-5 h-5 mr-2" />
                   Start Scanning
                 </Button>
               </Link>
@@ -66,48 +64,60 @@ const Index = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card className="bg-white border border-border shadow-card p-6 hover:shadow-lg transition-all duration-300 hover:scale-105">
+            <Card className="bg-white border border-border shadow-card p-6 hover:shadow-lg transition-all duration-300 hover:scale-105 flex flex-col min-h-[400px]">
               <div 
-                className="w-full h-40 rounded-lg mb-4 bg-cover bg-center"
+                className="w-full h-48 rounded-lg mb-4 bg-cover bg-center"
                 style={{ backgroundImage: `url(${aiAnalysisImage})` }}
               />
               <h3 className="text-xl font-semibold mb-2">Physical Analysis</h3>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground flex-grow mb-4">
                 Accurate estimation of height, age, and physical characteristics
               </p>
+              <Link to="/service/physical-analysis" className="mt-auto">
+                <Button variant="outline" className="w-full">Learn More</Button>
+              </Link>
             </Card>
 
-            <Card className="bg-white border border-border shadow-card p-6 hover:shadow-lg transition-all duration-300 hover:scale-105">
+            <Card className="bg-white border border-border shadow-card p-6 hover:shadow-lg transition-all duration-300 hover:scale-105 flex flex-col min-h-[400px]">
               <div 
-                className="w-full h-40 rounded-lg mb-4 bg-cover bg-center"
+                className="w-full h-48 rounded-lg mb-4 bg-cover bg-center"
                 style={{ backgroundImage: `url(${fashionStyleImage})` }}
               />
               <h3 className="text-xl font-semibold mb-2">Style Recognition</h3>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground flex-grow mb-4">
                 Identify clothing brands, designers, and fashion styles
               </p>
+              <Link to="/service/style-recognition" className="mt-auto">
+                <Button variant="outline" className="w-full">Learn More</Button>
+              </Link>
             </Card>
 
-            <Card className="bg-white border border-border shadow-card p-6 hover:shadow-lg transition-all duration-300 hover:scale-105">
+            <Card className="bg-white border border-border shadow-card p-6 hover:shadow-lg transition-all duration-300 hover:scale-105 flex flex-col min-h-[400px]">
               <div 
-                className="w-full h-40 rounded-lg mb-4 bg-cover bg-center"
+                className="w-full h-48 rounded-lg mb-4 bg-cover bg-center"
                 style={{ backgroundImage: `url(${personScanImage})` }}
               />
               <h3 className="text-xl font-semibold mb-2">Personality Insights</h3>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground flex-grow mb-4">
                 Deep analysis of personality traits and characteristics
               </p>
+              <Link to="/service/personality-insights" className="mt-auto">
+                <Button variant="outline" className="w-full">Learn More</Button>
+              </Link>
             </Card>
 
-            <Card className="bg-white border border-border shadow-card p-6 hover:shadow-lg transition-all duration-300 hover:scale-105">
+            <Card className="bg-white border border-border shadow-card p-6 hover:shadow-lg transition-all duration-300 hover:scale-105 flex flex-col min-h-[400px]">
               <div 
-                className="w-full h-40 rounded-lg mb-4 bg-cover bg-center"
+                className="w-full h-48 rounded-lg mb-4 bg-cover bg-center"
                 style={{ backgroundImage: `url(${aiTechImage})` }}
               />
               <h3 className="text-xl font-semibold mb-2">Career Predictions</h3>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground flex-grow mb-4">
                 AI-powered insights about occupation and future potential
               </p>
+              <Link to="/service/career-predictions" className="mt-auto">
+                <Button variant="outline" className="w-full">Learn More</Button>
+              </Link>
             </Card>
           </div>
         </div>
@@ -131,6 +141,47 @@ const Index = () => {
           </Card>
         </div>
       </section>
+
+      {/* Footer */}
+      <footer className="bg-card border-t border-border py-12 px-6">
+        <div className="container mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div>
+              <h3 className="text-xl font-bold gradient-text mb-4">AI Scanner</h3>
+              <p className="text-muted-foreground">
+                Advanced AI vision technology for comprehensive analysis and insights.
+              </p>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Product</h4>
+              <ul className="space-y-2 text-muted-foreground">
+                <li><Link to="/features" className="hover:text-primary transition-colors">Features</Link></li>
+                <li><Link to="/pricing" className="hover:text-primary transition-colors">Pricing</Link></li>
+                <li><Link to="/auth" className="hover:text-primary transition-colors">Get Started</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Company</h4>
+              <ul className="space-y-2 text-muted-foreground">
+                <li><Link to="/about" className="hover:text-primary transition-colors">About</Link></li>
+                <li><Link to="/contact" className="hover:text-primary transition-colors">Contact</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Services</h4>
+              <ul className="space-y-2 text-muted-foreground">
+                <li><Link to="/service/physical-analysis" className="hover:text-primary transition-colors">Physical Analysis</Link></li>
+                <li><Link to="/service/style-recognition" className="hover:text-primary transition-colors">Style Recognition</Link></li>
+                <li><Link to="/service/personality-insights" className="hover:text-primary transition-colors">Personality Insights</Link></li>
+                <li><Link to="/service/career-predictions" className="hover:text-primary transition-colors">Career Predictions</Link></li>
+              </ul>
+            </div>
+          </div>
+          <div className="border-t border-border pt-8 text-center text-muted-foreground">
+            <p>&copy; {new Date().getFullYear()} AI Scanner. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };

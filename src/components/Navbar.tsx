@@ -1,6 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "./ui/button";
-import { Home, Info, LogOut, Sparkles, DollarSign, Mail } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
@@ -40,18 +39,15 @@ const Navbar = ({ isAuthenticated = false }: NavbarProps) => {
               <>
                 <Link to="/dashboard">
                   <Button variant="ghost" className={location.pathname === '/dashboard' ? 'text-primary' : ''}>
-                    <Home className="w-4 h-4 mr-2" />
                     Dashboard
                   </Button>
                 </Link>
                 <Link to="/about">
                   <Button variant="ghost" className={location.pathname === '/about' ? 'text-primary' : ''}>
-                    <Info className="w-4 h-4 mr-2" />
                     About
                   </Button>
                 </Link>
                 <Button variant="outline" onClick={handleSignOut}>
-                  <LogOut className="w-4 h-4 mr-2" />
                   Sign Out
                 </Button>
               </>
@@ -59,13 +55,11 @@ const Navbar = ({ isAuthenticated = false }: NavbarProps) => {
               <>
                 <Link to="/features">
                   <Button variant="ghost" className={location.pathname === '/features' ? 'text-primary' : ''}>
-                    <Sparkles className="w-4 h-4 mr-2" />
                     Features
                   </Button>
                 </Link>
                 <Link to="/pricing">
                   <Button variant="ghost" className={location.pathname === '/pricing' ? 'text-primary' : ''}>
-                    <DollarSign className="w-4 h-4 mr-2" />
                     Pricing
                   </Button>
                 </Link>
@@ -76,7 +70,6 @@ const Navbar = ({ isAuthenticated = false }: NavbarProps) => {
                 </Link>
                 <Link to="/contact">
                   <Button variant="ghost" className={location.pathname === '/contact' ? 'text-primary' : ''}>
-                    <Mail className="w-4 h-4 mr-2" />
                     Contact
                   </Button>
                 </Link>
