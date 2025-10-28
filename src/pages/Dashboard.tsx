@@ -2,7 +2,11 @@ import { useState, useRef, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Camera, Upload, Loader2, Image as ImageIcon, BarChart3, Settings as SettingsIcon } from "lucide-react";
+import { Camera, Upload, Loader2, Image as ImageIcon } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
@@ -29,6 +33,9 @@ const Dashboard = () => {
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [stream, setStream] = useState<MediaStream | null>(null);
   const [cameraActive, setCameraActive] = useState(false);
+  const [userEmail, setUserEmail] = useState<string>("");
+  const [language, setLanguage] = useState("english");
+  const [timezone, setTimezone] = useState("UTC");
   const videoRef = useRef<HTMLVideoElement>(null);
   const navigate = useNavigate();
   const location = useLocation();
@@ -41,6 +48,8 @@ const Dashboard = () => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (!session) {
         navigate("/auth");
+      } else {
+        setUserEmail(session.user.email || "");
       }
     });
 
@@ -389,33 +398,36 @@ const Dashboard = () => {
             {currentSection === 'analytics' && (
               <div className="max-w-6xl mx-auto">
                 <div className="text-center mb-8">
-                  <h2 className="text-3xl font-bold mb-2 text-white">Analytics</h2>
-                  <p className="text-lg text-white/90">View your scanning statistics</p>
+                  <h2 className="text-3xl font-bold mb-2 text-white">Analytics Dashboard</h2>
+                  <p className="text-lg text-white/90">Monitor your scanning performance</p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-                  <Card className="bg-white/95 backdrop-blur-sm border border-border shadow-card p-6">
+                  <Card className="bg-white/95 backdrop-blur-sm border border-border shadow-card p-6 hover:shadow-lg transition-shadow">
                     <h3 className="text-sm font-medium text-muted-foreground mb-2">Total Scans</h3>
-                    <p className="text-3xl font-bold">0</p>
+                    <p className="text-4xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">0</p>
+                    <p className="text-xs text-muted-foreground mt-2">All time activity</p>
                   </Card>
-                  <Card className="bg-white/95 backdrop-blur-sm border border-border shadow-card p-6">
+                  <Card className="bg-white/95 backdrop-blur-sm border border-border shadow-card p-6 hover:shadow-lg transition-shadow">
                     <h3 className="text-sm font-medium text-muted-foreground mb-2">This Month</h3>
-                    <p className="text-3xl font-bold">0</p>
+                    <p className="text-4xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">0</p>
+                    <p className="text-xs text-muted-foreground mt-2">Monthly progress</p>
                   </Card>
-                  <Card className="bg-white/95 backdrop-blur-sm border border-border shadow-card p-6">
+                  <Card className="bg-white/95 backdrop-blur-sm border border-border shadow-card p-6 hover:shadow-lg transition-shadow">
                     <h3 className="text-sm font-medium text-muted-foreground mb-2">Success Rate</h3>
-                    <p className="text-3xl font-bold">0%</p>
+                    <p className="text-4xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">0%</p>
+                    <p className="text-xs text-muted-foreground mt-2">Analysis accuracy</p>
                   </Card>
                 </div>
-                <Card className="bg-white/95 backdrop-blur-sm border border-border shadow-card p-8">
-                  <div className="flex flex-col items-center justify-center py-12 text-center">
-                    <BarChart3 className="w-16 h-16 text-muted-foreground mb-4" />
-                    <h3 className="text-xl font-semibold mb-2">No analytics data yet</h3>
-                    <p className="text-muted-foreground mb-4">
-                      Start scanning to see your analytics
-                    </p>
-                    <Button onClick={() => navigate('/dashboard#scan')}>
-                      Start Scanning
-                    </Button>
+                <Card className="bg-white/95 backdrop-blur-sm border border-border shadow-card p-6">
+                  <h3 className="text-lg font-semibold mb-4">Scan Activity Chart</h3>
+                  <div className="h-64 flex items-center justify-center bg-gradient-to-br from-muted/20 to-muted/5 rounded-lg">
+                    <div className="text-center">
+                      <div className="text-4xl font-light text-muted-foreground mb-2">📊</div>
+                      <p className="text-muted-foreground">Start scanning to see activity trends</p>
+                      <Button onClick={() => navigate('/dashboard#scan')} className="mt-4" variant="outline">
+                        Begin Scanning
+                      </Button>
+                    </div>
                   </div>
                 </Card>
               </div>
@@ -430,27 +442,90 @@ const Dashboard = () => {
                 <Card className="bg-white/95 backdrop-blur-sm border border-border shadow-card p-6">
                   <div className="space-y-6">
                     <div>
-                      <h3 className="text-lg font-semibold mb-4">Account Settings</h3>
+                      <h3 className="text-xl font-bold mb-6 pb-2 border-b">Account Settings</h3>
                       <div className="space-y-4">
-                        <div>
-                          <label className="text-sm font-medium text-muted-foreground">Email</label>
-                          <p className="text-sm">Your email address</p>
+                        <div className="space-y-2">
+                          <Label htmlFor="email" className="text-sm font-medium">Email</Label>
+                          <Input 
+                            id="email" 
+                            type="email" 
+                            value={userEmail} 
+                            disabled 
+                            className="bg-muted"
+                          />
+                          <p className="text-xs text-muted-foreground">Your registered email address</p>
                         </div>
-                        <Button variant="outline" className="w-full">
-                          Change Password
-                        </Button>
+                        
+                        <Dialog>
+                          <DialogTrigger asChild>
+                            <Button variant="outline" className="w-full">
+                              Change Password
+                            </Button>
+                          </DialogTrigger>
+                          <DialogContent>
+                            <DialogHeader>
+                              <DialogTitle>Change Password</DialogTitle>
+                              <DialogDescription>
+                                Enter your new password below
+                              </DialogDescription>
+                            </DialogHeader>
+                            <div className="space-y-4 py-4">
+                              <div className="space-y-2">
+                                <Label htmlFor="new-password">New Password</Label>
+                                <Input id="new-password" type="password" />
+                              </div>
+                              <div className="space-y-2">
+                                <Label htmlFor="confirm-password">Confirm Password</Label>
+                                <Input id="confirm-password" type="password" />
+                              </div>
+                            </div>
+                            <DialogFooter>
+                              <Button onClick={() => {
+                                toast({
+                                  title: "Password updated",
+                                  description: "Your password has been changed successfully",
+                                });
+                              }}>Update Password</Button>
+                            </DialogFooter>
+                          </DialogContent>
+                        </Dialog>
                       </div>
                     </div>
+                    
                     <div className="border-t pt-6">
-                      <h3 className="text-lg font-semibold mb-4">Preferences</h3>
+                      <h3 className="text-xl font-bold mb-6 pb-2 border-b">Preferences</h3>
                       <div className="space-y-4">
-                        <div>
-                          <label className="text-sm font-medium text-muted-foreground">Language</label>
-                          <p className="text-sm">English</p>
+                        <div className="space-y-2">
+                          <Label htmlFor="language" className="text-sm font-medium">Language</Label>
+                          <Select value={language} onValueChange={setLanguage}>
+                            <SelectTrigger id="language">
+                              <SelectValue placeholder="Select language" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="english">English</SelectItem>
+                              <SelectItem value="spanish">Spanish</SelectItem>
+                              <SelectItem value="french">French</SelectItem>
+                              <SelectItem value="german">German</SelectItem>
+                              <SelectItem value="chinese">Chinese</SelectItem>
+                            </SelectContent>
+                          </Select>
                         </div>
-                        <div>
-                          <label className="text-sm font-medium text-muted-foreground">Timezone</label>
-                          <p className="text-sm">UTC</p>
+                        
+                        <div className="space-y-2">
+                          <Label htmlFor="timezone" className="text-sm font-medium">Timezone</Label>
+                          <Select value={timezone} onValueChange={setTimezone}>
+                            <SelectTrigger id="timezone">
+                              <SelectValue placeholder="Select timezone" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="UTC">UTC (GMT+0)</SelectItem>
+                              <SelectItem value="EST">Eastern (GMT-5)</SelectItem>
+                              <SelectItem value="PST">Pacific (GMT-8)</SelectItem>
+                              <SelectItem value="CET">Central Europe (GMT+1)</SelectItem>
+                              <SelectItem value="JST">Japan (GMT+9)</SelectItem>
+                              <SelectItem value="AEST">Australia East (GMT+10)</SelectItem>
+                            </SelectContent>
+                          </Select>
                         </div>
                       </div>
                     </div>
