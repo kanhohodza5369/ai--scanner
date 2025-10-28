@@ -14,10 +14,60 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      scan_records: {
+        Row: {
+          id: string
+          user_id: string | null
+          image_url: string | null
+          analysis: Json | null
+          created_at: string
+          success: boolean
+        }
+        Insert: {
+          id?: string
+          user_id?: string | null
+          image_url?: string | null
+          analysis?: Json | null
+          created_at?: string
+          success?: boolean
+        }
+        Update: {
+          id?: string
+          user_id?: string | null
+          image_url?: string | null
+          analysis?: Json | null
+          created_at?: string
+          success?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "scan_records_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
     }
     Views: {
-      [_ in never]: never
+      scan_analytics: {
+        Row: {
+          user_id: string | null
+          total_scans: number | null
+          scans_this_month: number | null
+          success_rate: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "scan_records_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
     }
     Functions: {
       [_ in never]: never

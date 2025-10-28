@@ -17,8 +17,6 @@ import { useToast } from "@/hooks/use-toast";
 const items = [
   { title: "Dashboard", url: "/dashboard", icon: Home },
   { title: "Scan Image", url: "/dashboard#scan", icon: Camera },
-  { title: "Career Advice", url: "/dashboard#career", icon: Briefcase },
-  { title: "Fashion Advice", url: "/dashboard#fashion", icon: Sparkles },
   { title: "Analytics", url: "/dashboard#analytics", icon: BarChart3 },
   { title: "Settings", url: "/dashboard#settings", icon: Settings },
 ];

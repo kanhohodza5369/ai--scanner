@@ -36,6 +36,11 @@ const Dashboard = () => {
   const [userEmail, setUserEmail] = useState<string>("");
   const [language, setLanguage] = useState("english");
   const [timezone, setTimezone] = useState("UTC");
+  const [analyticsData, setAnalyticsData] = useState({
+    totalScans: 0,
+    scansThisMonth: 0,
+    successRate: 0
+  });
   const videoRef = useRef<HTMLVideoElement>(null);
   const navigate = useNavigate();
   const location = useLocation();
@@ -45,11 +50,28 @@ const Dashboard = () => {
 
   useEffect(() => {
     // Check authentication
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    supabase.auth.getSession().then(async ({ data: { session } }) => {
       if (!session) {
         navigate("/auth");
       } else {
         setUserEmail(session.user.email || "");
+
+        // Load analytics data
+        if (session.user) {
+          const { data: analytics } = await supabase
+            .from('scan_analytics')
+            .select('*')
+            .eq('user_id', session.user.id)
+            .single();
+
+          if (analytics) {
+            setAnalyticsData({
+              totalScans: analytics.total_scans || 0,
+              scansThisMonth: analytics.scans_this_month || 0,
+              successRate: analytics.success_rate || 0
+            });
+          }
+        }
       }
     });
 
@@ -162,12 +184,51 @@ const Dashboard = () => {
       }
 
       setAnalysis(data.analysis);
+
+      // Store scan record in database
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        await supabase.from('scan_records').insert({
+          user_id: user.id,
+          image_url: capturedImage,
+          analysis: data.analysis,
+          success: true
+        });
+
+        // Refresh analytics data
+        const { data: analytics } = await supabase
+          .from('scan_analytics')
+          .select('*')
+          .eq('user_id', user.id)
+          .single();
+
+        if (analytics) {
+          setAnalyticsData({
+            totalScans: analytics.total_scans || 0,
+            scansThisMonth: analytics.scans_this_month || 0,
+            successRate: analytics.success_rate || 0
+          });
+        }
+      }
+
       toast({
         title: "Analysis complete!",
         description: "Check out the results below",
       });
     } catch (error) {
       console.error('Analysis error:', error);
+
+      // Store failed scan record
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        await supabase.from('scan_records').insert({
+          user_id: user.id,
+          image_url: capturedImage,
+          analysis: null,
+          success: false
+        });
+      }
+
       toast({
         title: "Analysis failed",
         description: error instanceof Error ? error.message : "Please try again",
@@ -381,83 +442,6 @@ const Dashboard = () => {
               </>
             )}
 
-            {currentSection === 'career' && (
-              <div className="max-w-4xl mx-auto">
-                <div className="text-center mb-8">
-                  <h2 className="text-3xl font-bold mb-2 text-white">Career Advice</h2>
-                  <p className="text-lg text-white/90">AI-powered career insights based on your scans</p>
-                </div>
-                <div className="space-y-6">
-                  <Card className="bg-white/95 backdrop-blur-sm border border-border shadow-card p-6">
-                    <h3 className="text-xl font-bold mb-4 text-primary">Professional Development</h3>
-                    <p className="text-muted-foreground mb-4">
-                      Get personalized career recommendations based on your style, personality traits, and professional presence analyzed from your scans.
-                    </p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-                      <div className="p-4 bg-gradient-to-br from-primary/5 to-primary/10 rounded-lg">
-                        <h4 className="font-semibold mb-2">Industry Match</h4>
-                        <p className="text-sm text-muted-foreground">Discover careers that align with your analyzed profile</p>
-                      </div>
-                      <div className="p-4 bg-gradient-to-br from-primary/5 to-primary/10 rounded-lg">
-                        <h4 className="font-semibold mb-2">Growth Path</h4>
-                        <p className="text-sm text-muted-foreground">Personalized recommendations for career advancement</p>
-                      </div>
-                    </div>
-                  </Card>
-                  
-                  <Card className="bg-white/95 backdrop-blur-sm border border-border shadow-card p-6">
-                    <h3 className="text-xl font-bold mb-4 text-primary">Interview Ready</h3>
-                    <p className="text-muted-foreground mb-4">
-                      Optimize your professional image with AI insights on how you present yourself in different contexts.
-                    </p>
-                    <Button className="w-full" onClick={() => navigate('/dashboard#scan')}>
-                      Scan for Career Analysis
-                    </Button>
-                  </Card>
-                </div>
-              </div>
-            )}
-
-            {currentSection === 'fashion' && (
-              <div className="max-w-4xl mx-auto">
-                <div className="text-center mb-8">
-                  <h2 className="text-3xl font-bold mb-2 text-white">Fashion Advice</h2>
-                  <p className="text-lg text-white/90">Personalized style recommendations powered by AI</p>
-                </div>
-                <div className="space-y-6">
-                  <Card className="bg-white/95 backdrop-blur-sm border border-border shadow-card p-6">
-                    <h3 className="text-xl font-bold mb-4 text-primary">Style Analysis</h3>
-                    <p className="text-muted-foreground mb-4">
-                      Discover your unique fashion profile and get AI-powered suggestions to enhance your personal style.
-                    </p>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-                      <div className="p-4 bg-gradient-to-br from-primary/5 to-primary/10 rounded-lg">
-                        <h4 className="font-semibold mb-2">Color Palette</h4>
-                        <p className="text-sm text-muted-foreground">Find colors that complement you best</p>
-                      </div>
-                      <div className="p-4 bg-gradient-to-br from-primary/5 to-primary/10 rounded-lg">
-                        <h4 className="font-semibold mb-2">Style Match</h4>
-                        <p className="text-sm text-muted-foreground">Get outfit recommendations for your body type</p>
-                      </div>
-                      <div className="p-4 bg-gradient-to-br from-primary/5 to-primary/10 rounded-lg">
-                        <h4 className="font-semibold mb-2">Trend Insights</h4>
-                        <p className="text-sm text-muted-foreground">Stay current with personalized trend analysis</p>
-                      </div>
-                    </div>
-                  </Card>
-                  
-                  <Card className="bg-white/95 backdrop-blur-sm border border-border shadow-card p-6">
-                    <h3 className="text-xl font-bold mb-4 text-primary">Brand Recommendations</h3>
-                    <p className="text-muted-foreground mb-4">
-                      Get personalized designer and brand suggestions that match your style preferences and analyzed fashion sense.
-                    </p>
-                    <Button className="w-full" onClick={() => navigate('/dashboard#scan')}>
-                      Scan for Fashion Analysis
-                    </Button>
-                  </Card>
-                </div>
-              </div>
-            )}
 
             {currentSection === 'analytics' && (
               <div className="max-w-6xl mx-auto">
@@ -468,17 +452,17 @@ const Dashboard = () => {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
                   <Card className="bg-white/95 backdrop-blur-sm border border-border shadow-card p-6 hover:shadow-lg transition-shadow">
                     <h3 className="text-sm font-medium text-muted-foreground mb-2">Total Scans</h3>
-                    <p className="text-4xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">0</p>
+                    <p className="text-4xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">{analyticsData.totalScans}</p>
                     <p className="text-xs text-muted-foreground mt-2">All time activity</p>
                   </Card>
                   <Card className="bg-white/95 backdrop-blur-sm border border-border shadow-card p-6 hover:shadow-lg transition-shadow">
                     <h3 className="text-sm font-medium text-muted-foreground mb-2">This Month</h3>
-                    <p className="text-4xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">0</p>
+                    <p className="text-4xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">{analyticsData.scansThisMonth}</p>
                     <p className="text-xs text-muted-foreground mt-2">Monthly progress</p>
                   </Card>
                   <Card className="bg-white/95 backdrop-blur-sm border border-border shadow-card p-6 hover:shadow-lg transition-shadow">
                     <h3 className="text-sm font-medium text-muted-foreground mb-2">Success Rate</h3>
-                    <p className="text-4xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">0%</p>
+                    <p className="text-4xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">{analyticsData.successRate}%</p>
                     <p className="text-xs text-muted-foreground mt-2">Analysis accuracy</p>
                   </Card>
                 </div>
@@ -486,7 +470,6 @@ const Dashboard = () => {
                   <h3 className="text-lg font-semibold mb-4">Scan Activity Chart</h3>
                   <div className="h-64 flex items-center justify-center bg-gradient-to-br from-muted/20 to-muted/5 rounded-lg">
                     <div className="text-center">
-                      <div className="text-4xl font-light text-muted-foreground mb-2">📊</div>
                       <p className="text-muted-foreground">Start scanning to see activity trends</p>
                       <Button onClick={() => navigate('/dashboard#scan')} className="mt-4" variant="outline">
                         Begin Scanning
