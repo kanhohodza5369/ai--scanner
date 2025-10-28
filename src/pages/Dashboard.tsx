@@ -53,16 +53,39 @@ const Dashboard = () => {
 
   const startCamera = async () => {
     try {
+      console.log('Requesting camera access...');
       const mediaStream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: "user" },
+        video: { 
+          facingMode: "user",
+          width: { ideal: 1280 },
+          height: { ideal: 720 }
+        },
       });
+      console.log('Camera access granted, stream:', mediaStream);
       setStream(mediaStream);
+      
       if (videoRef.current) {
         videoRef.current.srcObject = mediaStream;
-        // Ensure the video plays
-        await videoRef.current.play();
+        console.log('Video source set');
+        
+        // Wait for metadata to load before playing
+        videoRef.current.onloadedmetadata = () => {
+          console.log('Video metadata loaded');
+          videoRef.current?.play().then(() => {
+            console.log('Video playing');
+            setCameraActive(true);
+          }).catch(err => {
+            console.error('Play error:', err);
+            toast({
+              title: "Camera display error",
+              description: "Unable to display camera feed",
+              variant: "destructive",
+            });
+          });
+        };
+      } else {
+        console.error('Video ref is null');
       }
-      setCameraActive(true);
     } catch (error) {
       console.error('Camera error:', error);
       toast({
