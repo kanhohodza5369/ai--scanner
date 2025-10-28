@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Camera, Upload, Loader2, Image as ImageIcon } from "lucide-react";
+import { Camera, Upload, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -381,24 +381,81 @@ const Dashboard = () => {
               </>
             )}
 
-            {currentSection === 'gallery' && (
-              <div className="max-w-6xl mx-auto">
+            {currentSection === 'career' && (
+              <div className="max-w-4xl mx-auto">
                 <div className="text-center mb-8">
-                  <h2 className="text-3xl font-bold mb-2 text-white">Gallery</h2>
-                  <p className="text-lg text-white/90">View your scanned images</p>
+                  <h2 className="text-3xl font-bold mb-2 text-white">Career Advice</h2>
+                  <p className="text-lg text-white/90">AI-powered career insights based on your scans</p>
                 </div>
-                <Card className="bg-white/95 backdrop-blur-sm border border-border shadow-card p-8">
-                  <div className="flex flex-col items-center justify-center py-12 text-center">
-                    <ImageIcon className="w-16 h-16 text-muted-foreground mb-4" />
-                    <h3 className="text-xl font-semibold mb-2">No images yet</h3>
+                <div className="space-y-6">
+                  <Card className="bg-white/95 backdrop-blur-sm border border-border shadow-card p-6">
+                    <h3 className="text-xl font-bold mb-4 text-primary">Professional Development</h3>
                     <p className="text-muted-foreground mb-4">
-                      Your scanned images will appear here
+                      Get personalized career recommendations based on your style, personality traits, and professional presence analyzed from your scans.
                     </p>
-                    <Button onClick={() => navigate('/dashboard#scan')}>
-                      Start Scanning
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                      <div className="p-4 bg-gradient-to-br from-primary/5 to-primary/10 rounded-lg">
+                        <h4 className="font-semibold mb-2">Industry Match</h4>
+                        <p className="text-sm text-muted-foreground">Discover careers that align with your analyzed profile</p>
+                      </div>
+                      <div className="p-4 bg-gradient-to-br from-primary/5 to-primary/10 rounded-lg">
+                        <h4 className="font-semibold mb-2">Growth Path</h4>
+                        <p className="text-sm text-muted-foreground">Personalized recommendations for career advancement</p>
+                      </div>
+                    </div>
+                  </Card>
+                  
+                  <Card className="bg-white/95 backdrop-blur-sm border border-border shadow-card p-6">
+                    <h3 className="text-xl font-bold mb-4 text-primary">Interview Ready</h3>
+                    <p className="text-muted-foreground mb-4">
+                      Optimize your professional image with AI insights on how you present yourself in different contexts.
+                    </p>
+                    <Button className="w-full" onClick={() => navigate('/dashboard#scan')}>
+                      Scan for Career Analysis
                     </Button>
-                  </div>
-                </Card>
+                  </Card>
+                </div>
+              </div>
+            )}
+
+            {currentSection === 'fashion' && (
+              <div className="max-w-4xl mx-auto">
+                <div className="text-center mb-8">
+                  <h2 className="text-3xl font-bold mb-2 text-white">Fashion Advice</h2>
+                  <p className="text-lg text-white/90">Personalized style recommendations powered by AI</p>
+                </div>
+                <div className="space-y-6">
+                  <Card className="bg-white/95 backdrop-blur-sm border border-border shadow-card p-6">
+                    <h3 className="text-xl font-bold mb-4 text-primary">Style Analysis</h3>
+                    <p className="text-muted-foreground mb-4">
+                      Discover your unique fashion profile and get AI-powered suggestions to enhance your personal style.
+                    </p>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                      <div className="p-4 bg-gradient-to-br from-primary/5 to-primary/10 rounded-lg">
+                        <h4 className="font-semibold mb-2">Color Palette</h4>
+                        <p className="text-sm text-muted-foreground">Find colors that complement you best</p>
+                      </div>
+                      <div className="p-4 bg-gradient-to-br from-primary/5 to-primary/10 rounded-lg">
+                        <h4 className="font-semibold mb-2">Style Match</h4>
+                        <p className="text-sm text-muted-foreground">Get outfit recommendations for your body type</p>
+                      </div>
+                      <div className="p-4 bg-gradient-to-br from-primary/5 to-primary/10 rounded-lg">
+                        <h4 className="font-semibold mb-2">Trend Insights</h4>
+                        <p className="text-sm text-muted-foreground">Stay current with personalized trend analysis</p>
+                      </div>
+                    </div>
+                  </Card>
+                  
+                  <Card className="bg-white/95 backdrop-blur-sm border border-border shadow-card p-6">
+                    <h3 className="text-xl font-bold mb-4 text-primary">Brand Recommendations</h3>
+                    <p className="text-muted-foreground mb-4">
+                      Get personalized designer and brand suggestions that match your style preferences and analyzed fashion sense.
+                    </p>
+                    <Button className="w-full" onClick={() => navigate('/dashboard#scan')}>
+                      Scan for Fashion Analysis
+                    </Button>
+                  </Card>
+                </div>
               </div>
             )}
 
