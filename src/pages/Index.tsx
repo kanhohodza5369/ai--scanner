@@ -64,60 +64,72 @@ const Index = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card className="bg-white border border-border shadow-card p-6 hover:shadow-lg transition-all duration-300 hover:scale-105 flex flex-col min-h-[400px]">
-              <div 
-                className="w-full h-48 rounded-lg mb-4 bg-cover bg-center"
-                style={{ backgroundImage: `url(${aiAnalysisImage})` }}
+            <Card className="bg-white border border-border shadow-card overflow-hidden hover:shadow-lg transition-all duration-300 hover:scale-105 flex flex-col min-h-[400px]">
+              <img 
+                src={aiAnalysisImage}
+                alt="Physical Analysis"
+                className="w-full h-48 object-cover"
               />
-              <h3 className="text-xl font-semibold mb-2">Physical Analysis</h3>
-              <p className="text-muted-foreground flex-grow mb-4">
-                Accurate estimation of height, age, and physical characteristics
-              </p>
-              <Link to="/service/physical-analysis" className="mt-auto">
-                <Button variant="outline" className="w-full">Learn More</Button>
-              </Link>
+              <div className="p-6 flex flex-col flex-grow">
+                <h3 className="text-xl font-semibold mb-2">Physical Analysis</h3>
+                <p className="text-muted-foreground flex-grow mb-4">
+                  Accurate estimation of height, age, and physical characteristics
+                </p>
+                <Link to="/service/physical-analysis" className="mt-auto">
+                  <Button variant="outline" className="w-full">Learn More</Button>
+                </Link>
+              </div>
             </Card>
 
-            <Card className="bg-white border border-border shadow-card p-6 hover:shadow-lg transition-all duration-300 hover:scale-105 flex flex-col min-h-[400px]">
-              <div 
-                className="w-full h-48 rounded-lg mb-4 bg-cover bg-center"
-                style={{ backgroundImage: `url(${fashionStyleImage})` }}
+            <Card className="bg-white border border-border shadow-card overflow-hidden hover:shadow-lg transition-all duration-300 hover:scale-105 flex flex-col min-h-[400px]">
+              <img 
+                src={fashionStyleImage}
+                alt="Style Recognition"
+                className="w-full h-48 object-cover"
               />
-              <h3 className="text-xl font-semibold mb-2">Style Recognition</h3>
-              <p className="text-muted-foreground flex-grow mb-4">
-                Identify clothing brands, designers, and fashion styles
-              </p>
-              <Link to="/service/style-recognition" className="mt-auto">
-                <Button variant="outline" className="w-full">Learn More</Button>
-              </Link>
+              <div className="p-6 flex flex-col flex-grow">
+                <h3 className="text-xl font-semibold mb-2">Style Recognition</h3>
+                <p className="text-muted-foreground flex-grow mb-4">
+                  Identify clothing brands, designers, and fashion styles
+                </p>
+                <Link to="/service/style-recognition" className="mt-auto">
+                  <Button variant="outline" className="w-full">Learn More</Button>
+                </Link>
+              </div>
             </Card>
 
-            <Card className="bg-white border border-border shadow-card p-6 hover:shadow-lg transition-all duration-300 hover:scale-105 flex flex-col min-h-[400px]">
-              <div 
-                className="w-full h-48 rounded-lg mb-4 bg-cover bg-center"
-                style={{ backgroundImage: `url(${personScanImage})` }}
+            <Card className="bg-white border border-border shadow-card overflow-hidden hover:shadow-lg transition-all duration-300 hover:scale-105 flex flex-col min-h-[400px]">
+              <img 
+                src={personScanImage}
+                alt="Personality Insights"
+                className="w-full h-48 object-cover"
               />
-              <h3 className="text-xl font-semibold mb-2">Personality Insights</h3>
-              <p className="text-muted-foreground flex-grow mb-4">
-                Deep analysis of personality traits and characteristics
-              </p>
-              <Link to="/service/personality-insights" className="mt-auto">
-                <Button variant="outline" className="w-full">Learn More</Button>
-              </Link>
+              <div className="p-6 flex flex-col flex-grow">
+                <h3 className="text-xl font-semibold mb-2">Personality Insights</h3>
+                <p className="text-muted-foreground flex-grow mb-4">
+                  Deep analysis of personality traits and characteristics
+                </p>
+                <Link to="/service/personality-insights" className="mt-auto">
+                  <Button variant="outline" className="w-full">Learn More</Button>
+                </Link>
+              </div>
             </Card>
 
-            <Card className="bg-white border border-border shadow-card p-6 hover:shadow-lg transition-all duration-300 hover:scale-105 flex flex-col min-h-[400px]">
-              <div 
-                className="w-full h-48 rounded-lg mb-4 bg-cover bg-center"
-                style={{ backgroundImage: `url(${aiTechImage})` }}
+            <Card className="bg-white border border-border shadow-card overflow-hidden hover:shadow-lg transition-all duration-300 hover:scale-105 flex flex-col min-h-[400px]">
+              <img 
+                src={aiTechImage}
+                alt="Career Predictions"
+                className="w-full h-48 object-cover"
               />
-              <h3 className="text-xl font-semibold mb-2">Career Predictions</h3>
-              <p className="text-muted-foreground flex-grow mb-4">
-                AI-powered insights about occupation and future potential
-              </p>
-              <Link to="/service/career-predictions" className="mt-auto">
-                <Button variant="outline" className="w-full">Learn More</Button>
-              </Link>
+              <div className="p-6 flex flex-col flex-grow">
+                <h3 className="text-xl font-semibold mb-2">Career Predictions</h3>
+                <p className="text-muted-foreground flex-grow mb-4">
+                  AI-powered insights about occupation and future potential
+                </p>
+                <Link to="/service/career-predictions" className="mt-auto">
+                  <Button variant="outline" className="w-full">Learn More</Button>
+                </Link>
+              </div>
             </Card>
           </div>
         </div>
